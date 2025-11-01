@@ -1,4 +1,4 @@
-import { test } from '../../testdata/users'
+import { test } from '../../fixtures/login'
 import { faker } from '@faker-js/faker'
 
 test.describe('Smoke test for Login', { tag: '@smoke' }, () => {
@@ -16,6 +16,13 @@ test.describe('Smoke test for Login', { tag: '@smoke' }, () => {
 		await login.clickLoginButton()
 
 		await login.verifyErrorMessageOnLogin('Epic sadface: Username and password do not match any user in this service')
+	})
+})
+
+test.describe('Component test for Login', { tag: ['@smoke', '@component'] }, async () => {
+	test('Verify form elements are visible', async ({ login }) => {
+		await login.navigateToLogin()
+		await login.verifyFormElementsAreVisible()
 	})
 })
 
@@ -46,12 +53,5 @@ test.describe('Regression test for Login', { tag: '@regression' }, () => {
 		await login.loginAsUser(users.error)
 		await inventory.verifyInventoryPageHasLoaded()
 		inventory.verifyPageUrlAtInventory()
-	})
-})
-
-test.describe('UI test for Login', { tag: ['@smoke', '@ui'] }, async () => {
-	test('Verify form elements', async ({ login }) => {
-		await login.navigateToLogin()
-		await login.verifyFormElements()
 	})
 })
