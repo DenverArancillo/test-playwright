@@ -11,11 +11,11 @@ export default class Login {
 
 	constructor(page: Page) {
 		this.page = page
-		this.loginLogo = page.locator('div.login_logo')
-		this.userName = page.locator('input#user-name')
-		this.password = page.locator('input#password')
-		this.loginButton = page.locator('input#login-button')
-		this.errorMessageContainer = page.locator('h3[data-test="error"]')
+		this.loginLogo = page.getByText('Swag Labs')
+		this.userName = page.getByPlaceholder('Username')
+		this.password = page.getByPlaceholder('Password')
+		this.loginButton = page.getByRole('button', { name: 'Login' })
+		this.errorMessageContainer = page.getByTestId('error')
 	}
 
 	async navigateToLogin() {
@@ -42,5 +42,15 @@ export default class Login {
 
 	async verifyErrorMessageOnLogin(errorMessage: string) {
 		await expect(this.errorMessageContainer).toHaveText(errorMessage)
+	}
+
+	async verifyFormElements() {
+		await expect(this.loginLogo).toBeVisible()
+		await expect(this.userName).toBeVisible()
+		await expect(this.password).toBeVisible()
+		await expect(this.loginButton).toBeVisible()
+		
+		await this.clickLoginButton()
+		await expect(this.errorMessageContainer).toBeVisible()
 	}
 }
