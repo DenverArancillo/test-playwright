@@ -23,11 +23,13 @@ export default defineConfig({
     /* Opt out of parallel tests on CI. */
     workers: 1,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-    reporter: 'html',
+    reporter: [['html', { open: 'never' }]],
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure'
     },
 
     /* Configure projects for major browsers */
@@ -37,7 +39,8 @@ export default defineConfig({
             use: { 
                 ...devices['Desktop Chrome'],
                 baseURL: 'https://www.saucedemo.com/',
-                viewport: { width: 1920, height: 1080 }
+                viewport: { width: 1920, height: 1080 },
+                testIdAttribute: 'data-test'
             }
         },
 
