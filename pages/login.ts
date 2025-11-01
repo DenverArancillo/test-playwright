@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import { UserCredentials } from '../testdata/users'
+import { UserCredentials } from '../fixtures/interface/users'
 
 export default class Login {
 	readonly page: Page
@@ -44,11 +44,17 @@ export default class Login {
 		await expect(this.errorMessageContainer).toHaveText(errorMessage)
 	}
 
-	async verifyFormElements() {
+	async verifyFormElementsAreVisible() {
 		await expect(this.loginLogo).toBeVisible()
+
 		await expect(this.userName).toBeVisible()
+		await expect(this.userName).toBeEditable()
+
 		await expect(this.password).toBeVisible()
+		await expect(this.password).toBeEditable()
+		
 		await expect(this.loginButton).toBeVisible()
+		await expect(this.loginButton).toBeEnabled()
 		
 		await this.clickLoginButton()
 		await expect(this.errorMessageContainer).toBeVisible()
